@@ -19,6 +19,9 @@ export function displayReference(product: FabricProduct) {
 
 export function fabricName(product: FabricProduct, locale: Locale = 'en') {
   const name = product.english?.name || product.displayName
+  if (locale === 'zh') {
+    return product.specification?.trim().replace(/\s+/g, ' ') || (name && translate(locale, name))
+  }
   return locale === 'ja' && name ? JAPANESE_FABRIC_NAMES[name] || name : name
 }
 
@@ -31,7 +34,7 @@ export function compositionText(product: FabricProduct, locale: Locale = 'en') {
   if (!parts.length || value.replace(pattern, '').trim()) return value
   const composition = parts.map(([, amount, fiber]) => {
     const material = translate(locale, materials[fiber.toUpperCase()])
-    return locale === 'ja' ? `${material} ${amount}%` : `${amount}% ${material}`
+    return locale === 'en' ? `${amount}% ${material}` : `${material} ${amount}%`
   }).join(' / ')
   return `${composition}${/大概/.test(product.composition || '') ? translate(locale, ' (approx.)') : ''}`
 }

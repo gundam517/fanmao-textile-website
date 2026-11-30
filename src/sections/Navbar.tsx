@@ -1,6 +1,6 @@
-import { useLocale } from '../i18n/locale'
+import { LOCALES, resolveLocale, useLocale } from '../i18n/locale'
 import { useEffect, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import logo from '../assets/logo.jpg'
 
 const LINKS = [
@@ -60,11 +60,11 @@ export default function Navbar() {
         scrolled || open ? 'border-b border-[#d8d3c8] bg-[#f4f1ec]/95 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-5 md:px-10">
-        <a href="#top" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <img src={logo} alt={t("Fanmao Textile logo")} className="h-9 w-9 shrink-0 object-cover sm:h-10 sm:w-10" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2.5 py-3 min-[365px]:px-4 sm:px-5 md:px-10">
+        <a href="#top" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-1 min-[365px]:gap-2 sm:gap-3">
+          <img src={logo} alt={t("Fanmao Textile logo")} className="h-8 w-8 shrink-0 object-cover min-[365px]:h-9 min-[365px]:w-9 sm:h-10 sm:w-10" />
           <div className="leading-tight">
-            <p className="whitespace-nowrap text-xs font-bold tracking-wide sm:text-sm">{t("SUZHOU FANMAO")}</p>
+            <p className="whitespace-nowrap text-xs font-bold min-[365px]:tracking-wide sm:text-sm">{t("SUZHOU FANMAO")}</p>
             <p className="hidden font-tech text-xs uppercase tracking-wider text-[#6b665e] min-[365px]:block">{t("Textile Technology")}</p>
           </div>
         </a>
@@ -82,14 +82,22 @@ export default function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-          <button
-            type="button"
-            aria-label={t(locale === 'en' ? 'Switch to Japanese' : 'Switch to English')}
-            onClick={() => setLocale(locale === 'en' ? 'ja' : 'en')}
-            className="min-h-11 border border-[#b8b2a7] bg-[#f4f1ec]/90 px-2.5 text-sm font-semibold text-[#1a1a1a] transition-colors hover:border-[#a63810] hover:text-[#a63810] sm:px-4"
-          >
-            <span lang={locale === 'en' ? 'ja' : 'en'}>{locale === 'en' ? '日本語' : 'English'}</span>
-          </button>
+          <div className="relative">
+            <select
+              aria-label={t('Language')}
+              value={locale}
+              onChange={event => {
+                const next = resolveLocale(event.target.value)
+                if (next) setLocale(next)
+              }}
+              className="min-h-11 w-[5.5rem] cursor-pointer appearance-none border border-[#b8b2a7] bg-[#f4f1ec] pl-2 pr-5 text-sm font-semibold text-[#1a1a1a] transition-colors hover:border-[#a63810] sm:w-28 sm:pl-3"
+            >
+              {Object.entries(LOCALES).map(([value, option]) => (
+                <option key={value} value={value} lang={option.lang}>{option.label}</option>
+              ))}
+            </select>
+            <ChevronDown size={14} aria-hidden="true" className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 sm:right-2.5" />
+          </div>
           <button
             ref={toggleRef}
             type="button"

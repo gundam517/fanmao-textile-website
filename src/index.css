@@ -88,29 +88,33 @@
 }
 
 html[lang="ja"] {
-  --font-japanese: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-localized: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
 
-html[lang="ja"] body {
-  font-family: var(--font-japanese);
+html[lang="zh-CN"] {
+  --font-localized: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
-html[lang="ja"] .font-display {
-  font-family: var(--font-japanese);
+html:is([lang="ja"], [lang="zh-CN"]) body {
+  font-family: var(--font-localized);
+}
+
+html:is([lang="ja"], [lang="zh-CN"]) .font-display {
+  font-family: var(--font-localized);
   font-weight: 800;
   line-height: 1.16;
 }
 
-html[lang="ja"] .font-tech {
-  font-family: "Space Mono", var(--font-japanese);
+html:is([lang="ja"], [lang="zh-CN"]) .font-tech {
+  font-family: "Space Mono", var(--font-localized);
   letter-spacing: normal;
 }
 
-html[lang="ja"] #top h1 {
+html:is([lang="ja"], [lang="zh-CN"]) #top h1 {
   font-size: clamp(2.75rem, 7vw, 5.25rem);
 }
 
-html[lang="ja"] section h2.font-display {
+html:is([lang="ja"], [lang="zh-CN"]) section h2.font-display {
   font-size: clamp(2.25rem, 5vw, 4.25rem);
 }
 
@@ -126,7 +130,7 @@ html[lang="ja"] section h2.font-display {
 
 /* Section navigation and collection disclosures. */
 section[id], article[id] { scroll-margin-top: 90px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #f0531a; outline-offset: 5px; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #f0531a; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee { animation: none; }

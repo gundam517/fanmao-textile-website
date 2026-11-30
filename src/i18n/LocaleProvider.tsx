@@ -1,34 +1,29 @@
 import { useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { LocaleContext, translate } from './locale'
+import { LOCALES, LocaleContext, resolveLocale, translate } from './locale'
 import type { Locale, Translate } from './locale'
 
 const STORAGE_KEY = 'fanmao-language'
 
 function storedLocale(): Locale {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'ja' ? 'ja' : 'en'
+    return resolveLocale(localStorage.getItem(STORAGE_KEY)) ?? 'en'
   } catch {
     return 'en'
   }
-}
-
-const titles = {
-  en: 'Suzhou Fanmao Textile — Performance Fabrics',
-  ja: '蘇州凡茂紡織 | 機能性生地',
 }
 
 export default function LocaleProvider({ children }: { children: ReactNode }) {
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
   const [preferred, setPreferred] = useState(storedLocale)
-  const requested = new URLSearchParams(search).get('lang')
-  const locale = requested === 'ja' || requested === 'en' ? requested : preferred
+  const requested = resolveLocale(new URLSearchParams(search).get('lang'))
+  const locale = requested ?? preferred
 
   useLayoutEffect(() => {
-    document.documentElement.lang = locale
-    document.title = titles[locale]
+    document.documentElement.lang = LOCALES[locale].lang
+    document.title = LOCALES[locale].title
     try {
       localStorage.setItem(STORAGE_KEY, locale)
     } catch {

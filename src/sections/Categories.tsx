@@ -46,7 +46,7 @@ export default function Categories() {
           <>
             <button type="button" onClick={() => chooseCategory(null)} className="mb-5 inline-flex min-h-11 items-center gap-3 font-tech text-sm text-[#ff956e] hover:text-white"><ArrowLeft size={17} aria-hidden="true" />{t("All categories")}</button>
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-              <h2 ref={heading} tabIndex={-1} id="category-title" className="max-w-2xl font-display text-4xl uppercase leading-[1.05] break-words outline-none sm:text-5xl md:text-6xl">{t(active.name)}<span className="text-[#f0531a]" aria-hidden="true">{locale === "ja" ? "。" : "."}</span></h2>
+              <h2 ref={heading} tabIndex={-1} id="category-title" className="max-w-2xl font-display text-4xl uppercase leading-[1.05] break-words outline-none sm:text-5xl md:text-6xl">{t(active.name)}<span className="text-[#f0531a]" aria-hidden="true">{locale === "en" ? "." : "。"}</span></h2>
               <p className="max-w-sm text-base leading-relaxed text-[#bfb9ad]">{t(active.description)}</p>
             </div>
             <ProductCatalog key={active.id} category={active} products={active.products} />

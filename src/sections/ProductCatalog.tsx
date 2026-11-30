@@ -1,4 +1,5 @@
-import { useLocale } from '../i18n/locale'
+import { LOCALES, useLocale } from '../i18n/locale'
+import type { Locale } from '../i18n/locale'
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import FabricProductDialog from '../components/FabricProductDialog'
@@ -7,6 +8,7 @@ import type { FabricProduct } from '../data/products'
 import type { FabricCategory } from '../data/fabricCategories'
 
 const PAGE_SIZE = 8
+const SEARCH_LOCALES = Object.keys(LOCALES) as Locale[]
 
 function normalizedSearch(text: string) {
   return text.normalize('NFKC').toLowerCase().replace(/\s/g, '')
@@ -28,7 +30,10 @@ export default function ProductCatalog({ category, products }: { category: Fabri
   const results = source.filter(product => {
     if (!term) return true
     if (/^\d{3}$/.test(term)) return product.code.split('/')[0].match(/(\d{3})[A-Z]*$/)?.[1] === term
-    return [product.code, product.composition, fabricName(product), fabricName(product, 'ja'), compositionText(product, 'en'), compositionText(product, 'ja'), product.english?.stretchType, product.english?.finish]
+    return [
+      product.code, product.composition, product.english?.stretchType, product.english?.finish,
+      ...SEARCH_LOCALES.flatMap(language => [fabricName(product, language), compositionText(product, language)]),
+    ]
       .some(value => value && normalizedSearch(value).includes(term))
   })
   const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE))
