@@ -87,6 +87,33 @@
   }
 }
 
+html[lang="ja"] {
+  --font-japanese: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-japanese);
+}
+
+html[lang="ja"] .font-display {
+  font-family: var(--font-japanese);
+  font-weight: 800;
+  line-height: 1.16;
+}
+
+html[lang="ja"] .font-tech {
+  font-family: "Space Mono", var(--font-japanese);
+  letter-spacing: normal;
+}
+
+html[lang="ja"] #top h1 {
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+}
+
+html[lang="ja"] section h2.font-display {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+}
+
 .animate-marquee {
   animation: marquee 28s linear infinite;
 }

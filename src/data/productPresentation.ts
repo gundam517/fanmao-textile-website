@@ -1,4 +1,7 @@
 import type { FabricProduct } from './products'
+import { translate } from '../i18n/locale'
+import type { Locale } from '../i18n/locale'
+import { JAPANESE_FABRIC_NAMES } from './japaneseFabricNames'
 
 export function imageUrl(path: string) {
   return `${import.meta.env.BASE_URL}${path}`
@@ -14,23 +17,29 @@ export function displayReference(product: FabricProduct) {
   return product.code.split('#')[0].replace(/\s+/g, '')
 }
 
-export function fabricName(product: FabricProduct) {
-  return product.english?.name || product.displayName
+export function fabricName(product: FabricProduct, locale: Locale = 'en') {
+  const name = product.english?.name || product.displayName
+  return locale === 'ja' && name ? JAPANESE_FABRIC_NAMES[name] || name : name
 }
 
-export function compositionText(product: FabricProduct) {
+export function compositionText(product: FabricProduct, locale: Locale = 'en') {
   const value = product.english?.composition || product.composition
-  if (!value) return 'Not specified'
+  if (!value) return translate(locale, 'Not specified')
   const materials: Record<string, string> = { P: 'Polyester', N: 'Nylon', SP: 'Spandex', C: 'Cotton', L: 'Linen', LYOCELL: 'Lyocell' }
   const pattern = /(\d+(?:\.\d+)?)%\s*(Lyocell|SP|P|N|C|L)/gi
   const parts = [...value.matchAll(pattern)]
   if (!parts.length || value.replace(pattern, '').trim()) return value
-  const composition = parts.map(match => `${match[1]}% ${materials[match[2].toUpperCase()]}`).join(' / ')
-  return `${composition}${/大概/.test(product.composition || '') ? ' (approx.)' : ''}`
+  const composition = parts.map(([, amount, fiber]) => {
+    const material = translate(locale, materials[fiber.toUpperCase()])
+    return locale === 'ja' ? `${material} ${amount}%` : `${amount}% ${material}`
+  }).join(' / ')
+  return `${composition}${/大概/.test(product.composition || '') ? translate(locale, ' (approx.)') : ''}`
 }
 
-export function widthText(product: FabricProduct) {
-  return product.width.value && product.width.unit ? `${product.width.value} ${product.width.unit}` : null
+export function widthText(product: FabricProduct, locale: Locale = 'en') {
+  return product.width.value && product.width.unit
+    ? `${product.width.value} ${translate(locale, product.width.unit)}`
+    : null
 }
 
 export function weightText(product: FabricProduct) {

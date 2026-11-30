@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/locale'
 import { lazy, Suspense, useEffect } from 'react'
 import Navbar from '../sections/Navbar'
 import Hero from '../sections/Hero'
@@ -9,6 +10,7 @@ import Contact from '../sections/Contact'
 const Categories = lazy(() => import('../sections/Categories'))
 
 export default function Home() {
+  const { t } = useLocale()
   useEffect(() => {
     const initialHash = window.location.hash
     if (!initialHash) return
@@ -46,7 +48,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Collections />
-      <Suspense fallback={<section id="categories" aria-label="Fabrics and finishes" aria-busy="true" className="relative min-h-[600px] bg-[#1a1a1a] px-5 py-16 text-sm text-[#bfb9ad]"><span id="catalog" className="absolute top-0" />Loading fabric categories…</section>}>
+      <Suspense fallback={<section id="categories" aria-label={t("Fabrics and finishes")} aria-busy="true" className="relative min-h-[600px] bg-[#1a1a1a] px-5 py-16 text-sm text-[#bfb9ad]"><span id="catalog" className="absolute top-0" />{t("Loading fabric categories…")}</section>}>
         <Categories />
       </Suspense>
       <About />

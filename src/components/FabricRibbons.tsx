@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/locale'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -13,6 +14,7 @@ type Point = { x: number; y: number; z: number }
 type Face = { points: Point[]; depth: number; shade: number; fabric: number; edge: number }
 
 export default function FabricRibbons({ children }: { children: ReactNode }) {
+  const { t } = useLocale()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const selectedRef = useRef<number | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
@@ -221,15 +223,17 @@ export default function FabricRibbons({ children }: { children: ReactNode }) {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       {children}
       <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-3 px-5 pb-5 md:px-10">
-        <div className="min-w-0 flex-1 basis-36 text-[#3b352f]">
-          <p className="font-tech text-xs uppercase tracking-wider">{selected === null ? 'Select a form to explore' : fabrics[selected].material}</p>
-          <p className="mt-1 font-display text-lg uppercase md:text-xl">{selected === null ? 'Four material perspectives' : fabrics[selected].name}</p>
-          <p className="mt-2 font-tech text-xs uppercase tracking-wider text-[#6b665e]">Illustrative fabric forms</p>
+        <div className="min-w-0 flex-1 basis-36">
+          <div className="inline-block max-w-full bg-[#f4f1ec]/95 px-3 py-2 text-[#3b352f]">
+            <p className="font-tech text-xs uppercase tracking-wider">{t(selected === null ? 'Select a form to explore' : fabrics[selected].material)}</p>
+            <p className="mt-1 font-display text-lg uppercase md:text-xl">{t(selected === null ? 'Four material perspectives' : fabrics[selected].name)}</p>
+            <p className="mt-2 font-tech text-xs uppercase tracking-wider text-[#6b665e]">{t("Illustrative fabric forms")}</p>
+          </div>
         </div>
-        <button type="button" onClick={() => { pausedRef.current = !paused; setPaused(!paused); requestDrawRef.current() }} aria-pressed={paused} className="pointer-events-auto min-h-11 shrink-0 bg-[#f4f1ec]/80 px-3 py-2 font-tech text-xs uppercase tracking-wider text-[#59554e] underline decoration-[#b8b2a7] underline-offset-4">{paused ? 'Play motion' : 'Pause motion'}</button>
+        <button type="button" onClick={() => { pausedRef.current = !paused; setPaused(!paused); requestDrawRef.current() }} aria-pressed={paused} className="pointer-events-auto min-h-11 shrink-0 bg-[#f4f1ec]/80 px-3 py-2 font-tech text-xs uppercase tracking-wider text-[#59554e] underline decoration-[#b8b2a7] underline-offset-4">{t(paused ? 'Play motion' : 'Pause motion')}</button>
       </div>
-      <nav aria-label="Fabric forms" className="relative z-10 grid grid-cols-2 gap-x-4 border-t border-[#b8b2a7]/50 bg-[#f4f1ec]/90 px-5 py-3 md:grid-cols-4 md:px-10 md:py-4">
-        {fabrics.map((fabric, i) => <a key={fabric.href} href={fabric.href} onFocus={() => select(i)} onBlur={() => select(null)} onMouseEnter={() => select(i)} onMouseLeave={() => select(null)} className={`flex min-h-12 items-center gap-3 py-2 text-sm transition-colors ${selected === i ? 'text-[#a63810]' : 'text-[#59554e]'}`}><span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: `rgb(${fabric.color.join(',')})` }} /><span>{fabric.name}</span></a>)}
+      <nav aria-label={t("Fabric forms")} className="relative z-10 grid grid-cols-2 gap-x-4 border-t border-[#b8b2a7]/50 bg-[#f4f1ec]/90 px-5 py-3 md:grid-cols-4 md:px-10 md:py-4">
+        {fabrics.map((fabric, i) => <a key={fabric.href} href={fabric.href} onFocus={() => select(i)} onBlur={() => select(null)} onMouseEnter={() => select(i)} onMouseLeave={() => select(null)} className={`flex min-h-12 items-center gap-3 py-2 text-sm transition-colors ${selected === i ? 'text-[#a63810]' : 'text-[#59554e]'}`}><span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: `rgb(${fabric.color.join(',')})` }} /><span>{t(fabric.name)}</span></a>)}
       </nav>
     </div>
   )
