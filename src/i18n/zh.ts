@@ -308,5 +308,11 @@ export const ZH: Readonly<Record<string, string>> = {
   "in": "英寸",
   "SUZHOU FANMAO": "苏州凡茂纺织",
   "Language": "语言",
-  "Nylon 4-Way Stretch": "锦纶四面弹"
+  "Nylon 4-Way Stretch": "锦纶四面弹",
+  "Interactive Showroom Rack": "样衣互动展架",
+  "Tap a garment to turn front · Tap again for specs": "轻点转正查看 · 再点展开面料规格",
+  "Hover to turn front · Click to inspect fabric & views": "悬停 90° 转正 · 点击查看正背细节与面料参数",
+  "Six signature exhibition sample garments — hover or tap any piece to inspect.": "六款展会代表样衣 — 鼠标悬停或轻点任意一款即可转正查看。",
+  "Inspect details": "查看详情",
+  "Close": "关闭"
 }

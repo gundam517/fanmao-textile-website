@@ -2,6 +2,7 @@ import { useLocale } from '../i18n/locale'
 import { Mountain, Zap, Thermometer, Leaf } from 'lucide-react'
 import { Reveal, SectionLabel, Cross } from '../components/Decor'
 import GarmentGallery from '../components/GarmentGallery'
+import ShowroomRack from '../components/ShowroomRack'
 import { GARMENT_APPLICATIONS } from '../data/garments'
 
 const COLLECTIONS = [
@@ -86,6 +87,7 @@ export default function Collections() {
             <p className="max-w-md text-base leading-relaxed text-[#59554e]">{t("From outdoor shells to breathable linen-cotton trousers. Explore the applications, material directions and fabric types behind each collection.")}</p>
           </div>
         </Reveal>
+        <ShowroomRack />
         <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
           {COLLECTIONS.map((c, i) => {
             const presentation = PRESENTATIONS[i]

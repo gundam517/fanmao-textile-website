@@ -307,5 +307,11 @@ export const JA: Readonly<Record<string, string>> = {
   "Lyocell": "リヨセル",
   " (approx.)": "（概算）",
   "in": "インチ",
-  "SUZHOU FANMAO": "蘇州凡茂紡織"
+  "SUZHOU FANMAO": "蘇州凡茂紡織",
+  "Interactive Showroom Rack": "インタラクティブ・サンプルラック",
+  "Tap a garment to turn front · Tap again for specs": "タップで正面へ回転 · もう一度タップで生地詳細",
+  "Hover to turn front · Click to inspect fabric & views": "ホバーで正面へ回転 · クリックで詳細と生地仕様を表示",
+  "Six signature exhibition sample garments — hover or tap any piece to inspect.": "展示会代表サンプル6点 — ホバーまたはタップして正面と生地仕様をご確認いただけます。",
+  "Inspect details": "詳細を見る",
+  "Close": "閉じる"
 }

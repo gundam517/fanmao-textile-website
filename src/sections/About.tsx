@@ -1,5 +1,6 @@
 import { useLocale } from '../i18n/locale'
 import { Reveal, SectionLabel, Cross } from '../components/Decor'
+import FabricRibbons from '../components/FabricRibbons'
 
 const PARTNERS = ['HLA', 'Asmara', 'Tom Tailor', 'MCS', 'Olsen']
 
@@ -34,6 +35,9 @@ export default function About() {
             <p>{t("Our brand relationships include HLA, Asmara, Tom Tailor, MCS and Olsen.")}</p>
             <a href="#certifications" className="inline-flex min-h-11 items-center gap-4 border-b border-[#a63810] font-tech text-[13px] uppercase tracking-wider text-[#a63810]">{t("Explore certifications")}<span aria-hidden="true">↘</span></a>
           </div>
+        </div>
+        <div className="mt-12 md:mt-16">
+          <FabricRibbons embedded />
         </div>
         <div className="mt-12 border-y border-[#d8d3c8] py-6 md:mt-16">
           <p className="font-tech text-[13px] uppercase tracking-widest text-[#6b665e]">{t("Selected brand relationships")}</p>

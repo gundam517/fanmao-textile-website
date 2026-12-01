@@ -13,7 +13,7 @@ const fabrics = [
 type Point = { x: number; y: number; z: number }
 type Face = { points: Point[]; depth: number; shade: number; fabric: number; edge: number }
 
-export default function FabricRibbons({ children }: { children: ReactNode }) {
+export default function FabricRibbons({ children, embedded = false }: { children?: ReactNode; embedded?: boolean }) {
   const { t } = useLocale()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const selectedRef = useRef<number | null>(null)
@@ -88,8 +88,14 @@ export default function FabricRibbons({ children }: { children: ReactNode }) {
       // Let the fabric extend beyond the viewport, with space for the copy
       // at the left on desktop and above the folds on smaller screens.
       const narrow = width < 1024
-      const scale = Math.max(width / 5.1, height / (narrow ? 5.2 : 4.2)) * 6 / (6 + depth)
-      return { x: width * (narrow ? .65 : .64) + x * scale, y: height * (narrow ? .69 : .55) + y * scale, z: depth }
+      const scale = embedded
+        ? Math.max(width / 5.4, height / 3.9) * 6 / (6 + depth)
+        : Math.max(width / 5.1, height / (narrow ? 5.2 : 4.2)) * 6 / (6 + depth)
+      return {
+        x: width * (embedded ? .52 : narrow ? .65 : .64) + x * scale,
+        y: height * (embedded ? .46 : narrow ? .69 : .55) + y * scale,
+        z: depth,
+      }
     }
     const path = (points: Point[]) => {
       ctx.beginPath()
@@ -216,13 +222,13 @@ export default function FabricRibbons({ children }: { children: ReactNode }) {
       canvas.removeEventListener('pointerleave', leave)
       canvas.removeEventListener('click', click)
     }
-  }, [])
+  }, [embedded])
 
   return (
-    <div className="hero-scene-layout relative flex flex-col">
+    <div className={embedded ? 'relative flex min-h-[460px] flex-col justify-between overflow-hidden border border-[#c9c3b8] bg-[#f4f1ec] md:min-h-[540px]' : 'hero-scene-layout relative flex flex-col'}>
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       {children}
-      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-3 px-5 pb-5 md:px-10">
+      <div className={`pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-3 ${embedded ? 'mt-auto px-5 pb-4 pt-48 md:px-8 md:pt-56' : 'px-5 pb-5 md:px-10'}`}>
         <div className="min-w-0 flex-1 basis-36">
           <div className="inline-block max-w-full bg-[#f4f1ec]/95 px-3 py-2 text-[#3b352f]">
             <p className="font-tech text-xs uppercase tracking-wider">{t(selected === null ? 'Select a form to explore' : fabrics[selected].material)}</p>

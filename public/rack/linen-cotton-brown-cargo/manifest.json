@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "atlas": "atlas.webp",
+  "profile": "profile.webp",
+  "front": "front.webp",
+  "width": 384,
+  "height": 448,
+  "columns": 6,
+  "frameCount": 30,
+  "pivot": [
+    0.5,
+    0.027
+  ],
+  "source": {
+    "kind": "processed-video",
+    "file": "turn_raw.mp4",
+    "sha256": "25971fc6978721809a89bb774657e55c089e35e07bc9927abce1ac9a929dd0bb",
+    "intervalSeconds": [
+      1.3,
+      4.4
+    ]
+  },
+  "processing": {
+    "key": "green",
+    "crop": [
+      484,
+      0,
+      788,
+      700
+    ],
+    "scale": 0.5970057142857143,
+    "endpointPixels": "Decoded atlas cells, no independent idle plate"
+  },
+  "bytes": 334748
+}
