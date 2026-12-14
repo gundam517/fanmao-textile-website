@@ -1,8 +1,10 @@
 import { LOCALES, useLocale } from '../i18n/locale'
 import type { Locale } from '../i18n/locale'
 import { useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from 'lucide-react'
 import FabricProductDialog from '../components/FabricProductDialog'
+import { productNumber } from '../data/catalogProducts'
 import { compositionText, displayReference, fabricName, imageUrl, previewSrcSet, weightText, widthText } from '../data/productPresentation'
 import type { FabricProduct } from '../data/products'
 import type { FabricCategory } from '../data/fabricCategories'
@@ -14,28 +16,37 @@ function normalizedSearch(text: string) {
   return text.normalize('NFKC').toLowerCase().replace(/\s/g, '')
 }
 
-export default function ProductCatalog({ category, products }: { category: FabricCategory; products: FabricProduct[] }) {
+export default function ProductCatalog({ category, products, children }: { category?: FabricCategory; products: FabricProduct[]; children?: ReactNode }) {
   const { locale, t } = useLocale()
   const photoProducts = products.filter(product => product.images.swatch)
   const garmentProducts = products.filter(product => product.images.garment)
-  const [scope, setScope] = useState<'photos' | 'garments' | 'all'>(photoProducts.length ? 'photos' : garmentProducts.length ? 'garments' : 'all')
+  const [scope, setScope] = useState<'photos' | 'garments' | 'all'>(category && photoProducts.length ? 'photos' : category && garmentProducts.length ? 'garments' : 'all')
   const [initialView, setInitialView] = useState<'fabric' | 'garment'>('fabric')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<FabricProduct | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
+  const searchInput = useRef<HTMLInputElement>(null)
   const resultsStart = useRef<HTMLParagraphElement>(null)
   const source = scope === 'photos' ? photoProducts : scope === 'garments' ? garmentProducts : products
   const term = normalizedSearch(query)
-  const results = source.filter(product => {
+  const shortVariant = term.match(/^(\d{3})([a-z]*)[/-](\d+)$/)
+  const showResults = !!category || !!term
+  const categoryName = category ? t(category.name) : ''
+  const results = showResults ? source.filter(product => {
     if (!term) return true
-    if (/^\d{3}$/.test(term)) return product.code.split('/')[0].match(/(\d{3})[A-Z]*$/)?.[1] === term
+    if (/^\d{3}$/.test(term)) return productNumber(product) === term
+    if (shortVariant) {
+      const reference = normalizedSearch(displayReference(product)).match(/(\d{3})([a-z]*)\/(\d+)$/)
+      return reference && reference[1] === shortVariant[1] && reference[3] === shortVariant[3]
+        && (!shortVariant[2] || reference[2] === shortVariant[2])
+    }
     return [
       product.code, product.composition, product.english?.stretchType, product.english?.finish,
       ...SEARCH_LOCALES.flatMap(language => [fabricName(product, language), compositionText(product, language)]),
     ]
       .some(value => value && normalizedSearch(value).includes(term))
-  })
+  }) : []
   const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE))
   const visible = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
@@ -51,10 +62,17 @@ export default function ProductCatalog({ category, products }: { category: Fabri
     setSelected(product)
   }
 
+  function clearSearch() {
+    setQuery('')
+    setPage(1)
+    searchInput.current?.focus()
+  }
+
   return (
-    <div id="category-browser" aria-label={t("{category} products", { category: t(category.name) })} className="mt-8 bg-[#ece8e0] p-4 text-[#1a1a1a] md:p-7">
-        <div className="flex flex-col gap-5 border-b border-[#c9c2b6] pb-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Category view")}>
+    <>
+    <div id={category ? 'category-browser' : undefined} aria-label={category ? t("{category} products", { category: categoryName }) : undefined} className="mt-8 bg-[#ece8e0] p-4 text-[#1a1a1a] md:p-7">
+        <div className={category ? "flex flex-col gap-5 border-b border-[#c9c2b6] pb-4 md:flex-row md:items-center md:justify-between" : ""}>
+          {category && <div className="flex flex-wrap gap-2" role="group" aria-label={t("Category view")}>
             {([
               ...(photoProducts.length ? [['photos', t("Photos ({count})", { count: photoProducts.length })] as const] : []),
               ...(garmentProducts.length ? [['garments', t("Garments ({count})", { count: garmentProducts.length })] as const] : []),
@@ -69,32 +87,43 @@ export default function ProductCatalog({ category, products }: { category: Fabri
                 className={`min-h-11 px-2 py-3 font-tech text-sm transition-colors sm:px-4 ${scope === value ? 'bg-[#1a1a1a] text-white' : 'text-[#59554e] hover:bg-[#ded8cd]'}`}
               >{label}</button>
             ))}
-          </div>
-          <div role="search" className="flex min-h-11 items-center gap-3 border-b border-[#9a9286] focus-within:border-[#f0531a] md:w-80 md:min-w-0">
+          </div>}
+          <div role="search" className={category ? "md:w-80 md:min-w-0" : "max-w-2xl"}>
+            <label className={category ? "sr-only" : "mb-2 block text-lg font-semibold"} htmlFor="catalog-search">
+              {t(category ? "Search fabrics" : "Search all fabrics")}
+            </label>
+            <div className="flex min-h-11 items-center gap-3 border-b border-[#9a9286] focus-within:border-[#a63810]">
             <Search size={17} className="shrink-0 text-[#6b665e]" aria-hidden="true" />
-            <label className="sr-only" htmlFor="catalog-search">{t("Search fabrics")}</label>
             <input
+              ref={searchInput}
               id="catalog-search"
               type="search"
               autoComplete="off"
               value={query}
               onChange={event => { setQuery(event.target.value); setPage(1) }}
-              placeholder={t("Search within this category")}
-              className="min-h-11 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-[#6b665e]"
+              placeholder={t(category ? "Search within this category" : "Enter a fabric reference or keyword")}
+              className={`min-h-11 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-[#6b665e] ${category ? '' : '[&::-webkit-search-cancel-button]:appearance-none'}`}
             />
+            {!category && query && (
+              <button type="button" onClick={clearSearch} aria-label={t("Clear search")} className="flex h-11 w-11 shrink-0 items-center justify-center text-[#59554e] transition-colors hover:text-[#a63810]">
+                <X size={18} aria-hidden="true" />
+              </button>
+            )}
+            </div>
           </div>
         </div>
 
-        <p ref={resultsStart} tabIndex={-1} role="status" className="scroll-mt-[100px] py-4 font-tech text-sm text-[#59554e] outline-none md:py-5">
-          {t(`{count} ${results.length === 1 ? 'reference' : 'references'} ${term ? 'matching “{query}”' : 'in {category}'}`, { count: results.length, query: query.trim(), category: t(category.name) })}
+        <p ref={resultsStart} tabIndex={-1} role="status" className={showResults ? "scroll-mt-[100px] py-4 font-tech text-sm text-[#59554e] outline-none md:py-5" : "sr-only"}>
+          {showResults && t(`{count} ${results.length === 1 ? 'reference' : 'references'} ${term ? 'matching “{query}”' : 'in {category}'}`, { count: results.length, query: query.trim(), category: categoryName })}
         </p>
 
+        {showResults && (
         <div id="catalog-results">
           {results.length === 0 ? (
             <div className="border-t border-[#c9c2b6] py-14 text-center">
               <p className="text-lg font-semibold">{t("No fabrics found.")}</p>
-              <p className="mt-2 text-sm text-[#59554e]">{t("Try another reference in this category.")}</p>
-              <button type="button" onClick={() => { setQuery(''); setPage(1) }} className="mt-5 min-h-11 border-b border-[#a63810] px-3 text-sm text-[#a63810]">{t("Clear search")}</button>
+              <p className="mt-2 text-sm text-[#59554e]">{t(category ? "Try another reference in this category." : "Try another fabric reference or keyword.")}</p>
+              {category && <button type="button" onClick={clearSearch} className="mt-5 min-h-11 border-b border-[#a63810] px-3 text-sm text-[#a63810]">{t("Clear search")}</button>}
               {scope !== 'all' && <button type="button" onClick={() => { setScope('all'); setPage(1) }} className="ml-4 mt-5 min-h-11 border-b border-[#a63810] px-3 text-sm text-[#a63810]">{t("Search all references in this category")}</button>}
             </div>
           ) : scope !== 'all' ? (
@@ -152,8 +181,9 @@ export default function ProductCatalog({ category, products }: { category: Fabri
             </div>
           )}
         </div>
+        )}
 
-        {results.length > 0 && (
+        {(category ? results.length > 0 : totalPages > 1) && (
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-[#c9c2b6] pt-5 md:gap-5">
             <button type="button" disabled={page === 1} onClick={() => changePage(page - 1)} className="inline-flex min-h-11 items-center gap-2 border border-[#9a9286] px-3 py-3 font-tech text-sm transition-colors hover:bg-[#1a1a1a] hover:text-white disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#1a1a1a]"><ArrowLeft size={15} aria-hidden="true" /> {t("Previous")}</button>
             <p className="font-tech text-[13px] text-[#59554e]">{t("Page {page} of {total}", { page, total: totalPages })}</p>
@@ -163,5 +193,7 @@ export default function ProductCatalog({ category, products }: { category: Fabri
 
       <FabricProductDialog product={selected} onClose={() => setSelected(null)} opener={opener} initialView={initialView} />
     </div>
+    {!showResults && children}
+    </>
   )
 }

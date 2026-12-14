@@ -57,7 +57,8 @@ export default function Categories() {
             <h2 ref={heading} tabIndex={-1} id="category-title" className="font-display text-5xl leading-[0.95] outline-none md:text-7xl">{t("FABRICS &")}<br /><span className="text-[#f0531a]">{t("FINISHES.")}</span></h2>
             <p className="max-w-md text-base leading-relaxed text-[#bfb9ad]">{t("Choose a material or finish to explore its fabric references and sample photographs.")}</p>
           </div>
-          <ul id="category-browser" className="mt-9 grid grid-cols-2 gap-3 md:mt-12 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <ProductCatalog products={CATALOG_PRODUCTS}>
+          <ul id="category-browser" className="mt-7 grid grid-cols-2 gap-3 md:mt-8 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {GROUPS.map(category => (
               <li key={category.id}>
                 <button ref={button => { categoryButtons.current[category.id] = button }} type="button" aria-label={t("Browse {category}", { category: t(category.name) })} aria-controls="category-browser" onClick={() => chooseCategory(category.id)} className="group flex h-full w-full flex-col border border-[#45423c] bg-[#222221] p-4 text-left transition-colors hover:border-[#f0531a] hover:bg-[#2d2722] md:p-5">
@@ -69,6 +70,7 @@ export default function Categories() {
               </li>
             ))}
           </ul>
+          </ProductCatalog>
           </>
         )}
       </div>
