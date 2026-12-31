@@ -51,7 +51,7 @@ export default function Contact() {
             <div className="flex h-full flex-col border border-[#3a3a3a] p-6 xl:p-8">
               <MapPin className="h-7 w-7 text-[#f0531a]" strokeWidth={1.5} />
               <p className="mt-6 font-tech text-[13px] uppercase tracking-[0.2em] text-[#bfb9ad]">{t("Headquarters")}</p>
-              <p className="mt-2 text-base leading-relaxed">{t("4th Floor (North), Building 12, Textile Technology Park, South Second Ring Road, Bali, Shengze Town, Wujiang District, Suzhou, Jiangsu, China")}</p>
+              <p className="mt-2 text-base leading-relaxed">{t("Fanmao Textile, 4th Floor (North), Building 12, Shenghong Textile Creative Park, No. 1188 West Second Ring Road, Shengze Town, Wujiang District, Suzhou, Jiangsu, China")}</p>
             </div>
           </Reveal>
         </div>

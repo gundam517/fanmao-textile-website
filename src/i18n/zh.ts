@@ -159,7 +159,7 @@ export const ZH: Readonly<Record<string, string>> = {
   "Email": "电子邮件",
   "Company email": "公司邮箱",
   "Headquarters": "公司地址",
-  "4th Floor (North), Building 12, Textile Technology Park, South Second Ring Road, Bali, Shengze Town, Wujiang District, Suzhou, Jiangsu, China": "中国江苏省苏州市吴江区盛泽镇坝里南二环纺织科技园12栋北四楼",
+  "Fanmao Textile, 4th Floor (North), Building 12, Shenghong Textile Creative Park, No. 1188 West Second Ring Road, Shengze Town, Wujiang District, Suzhou, Jiangsu, China": "江苏省苏州市吴江区盛泽镇西二环路1188号，盛虹纺织创意园12幢北四楼凡茂纺织",
   "SUZHOU FANMAO TEXTILE TECHNOLOGY CO., LTD.": "苏州凡茂纺织科技有限公司",
   "Performance fabrics since 2005": "2005 年起专注功能性面料",
   "Shengze · Suzhou · China": "中国 · 苏州 · 盛泽",
