@@ -261,6 +261,8 @@ export const JA: Readonly<Record<string, string>> = {
   "Olive lightweight shirt jacket": "オリーブ色の軽量シャツジャケット",
   "Shirt jacket": "シャツジャケット",
   "Nylon / polyester · Four-way stretch": "ナイロン・ポリエステル / 4WAYストレッチ",
+  "Dark olive-brown softshell trousers": "ダークオリーブブラウンのソフトシェルパンツ",
+  "Softshell trousers": "ソフトシェルパンツ",
   "Navy stretch sports trousers": "ネイビーのストレッチスポーツパンツ",
   "Stretch trousers": "ストレッチパンツ",
   "Olive sports shorts": "オリーブ色のスポーツショーツ",

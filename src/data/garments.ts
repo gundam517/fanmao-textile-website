@@ -103,6 +103,18 @@ export const GARMENT_APPLICATIONS: GarmentApplication[] = [
     ]
   },
   {
+    "id": "olive-softshell-trousers-318",
+    "collection": "sports",
+    "name": "Dark olive-brown softshell trousers",
+    "shortName": "Softshell trousers",
+    "material": "Nylon · Four-way stretch",
+    "views": [
+      "front",
+      "back"
+    ],
+    "fabricNumber": "318"
+  },
+  {
     "id": "navy-stretch-trousers",
     "collection": "sports",
     "name": "Navy stretch sports trousers",

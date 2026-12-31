@@ -260,6 +260,8 @@ export const ZH: Readonly<Record<string, string>> = {
   "Olive lightweight shirt jacket": "橄榄绿轻量衬衫夹克",
   "Shirt jacket": "衬衫夹克",
   "Nylon / polyester · Four-way stretch": "锦纶与涤纶 / 四面弹",
+  "Dark olive-brown softshell trousers": "深橄榄褐色软壳裤",
+  "Softshell trousers": "软壳裤",
   "Navy stretch sports trousers": "藏青色弹力运动长裤",
   "Stretch trousers": "弹力长裤",
   "Olive sports shorts": "橄榄绿运动短裤",
